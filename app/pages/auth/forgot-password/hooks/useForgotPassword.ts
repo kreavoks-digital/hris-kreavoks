@@ -10,7 +10,7 @@ export const useForgotPassword = () => {
     try {
       const response = await forgotPasswordApi.submit(email)
       toast.success('Berhasil', {
-        description: response.message || 'Link reset password berhasil dikirim. Cek kotak masuk emailmu.'
+        description: response.message || 'Permintaan reset password telah diterima. Silakan periksa email Anda apabila menerima instruksi reset password.'
       })
     } catch (err: any) {
       console.error('Forgot password error:', err)
