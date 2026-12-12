@@ -50,5 +50,18 @@ export const employeeApi = {
       success: res.success ?? true,
       data: mapEmployee(user)
     }
+  },
+
+  /**
+   * Minta tautan bertanda tangan (berlaku 10 menit) untuk file agreement
+   * legacy di /uploads. Mengembalikan path relatif dari backend, misal
+   * `/uploads/agreements/<file>.pdf?exp=..&sig=..`.
+   */
+  getAgreementSignedUrl: async (filename: string): Promise<string> => {
+    const api = useApi()
+    const res = await api(`/files/agreements/${encodeURIComponent(filename)}/signed-url` as any)
+    const signedPath = res?.data?.url || res?.url
+    if (!signedPath) throw new Error('Tautan dokumen tidak tersedia')
+    return signedPath
   }
 }
