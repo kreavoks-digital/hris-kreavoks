@@ -223,10 +223,11 @@
 
                   <div class="flex items-center gap-2 shrink-0">
                     <a
-                      :href="doc.fullUrl"
+                      :href="previewUrlFor(doc) || undefined"
+                      :class="['inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-kv-primary text-white hover:bg-kv-primary/90 transition-colors shadow-sm', !previewUrlFor(doc) && 'opacity-50 pointer-events-none']"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-kv-primary text-white hover:bg-kv-primary/90 transition-colors shadow-sm"
+                      @click="openAgreementDoc(doc, $event)"
                     >
                       <ExternalLink class="h-3.5 w-3.5" />
                       <span>Buka / Unduh</span>
@@ -245,12 +246,21 @@
                 </div>
 
                 <!-- PDF Preview jika dokumen berupa PDF -->
-                <div v-if="doc.isPdf" class="relative bg-background">
+                <div v-if="doc.isPdf && previewUrlFor(doc)" class="relative bg-background">
                   <iframe
-                    :src="doc.fullUrl"
+                    :src="previewUrlFor(doc)"
                     class="w-full h-56 border-0"
                     :title="doc.fileName"
                   ></iframe>
+                </div>
+                <!-- Gagal memuat tautan bertanda tangan (khusus dokumen legacy /uploads) -->
+                <div v-else-if="signedUrlFailed[doc.originalUrl]" class="flex flex-col items-center justify-center gap-2 py-8 px-4 text-center bg-background">
+                  <p class="text-sm text-muted-foreground">Dokumen tidak dapat dibuka. Tautan mungkin sudah kedaluwarsa atau Anda tidak memiliki izin.</p>
+                  <Button type="button" variant="outline" size="sm" @click="requestSignedUrl(doc, true)">Coba lagi</Button>
+                </div>
+                <!-- Menyiapkan tautan bertanda tangan (khusus dokumen legacy /uploads) -->
+                <div v-else-if="isLegacyAgreementDoc(doc)" class="flex items-center justify-center py-8 bg-background">
+                  <p class="text-sm text-muted-foreground">Menyiapkan pratinjau dokumen...</p>
                 </div>
               </div>
             </div>
@@ -460,6 +470,85 @@ const removeAgreementDoc = (index: number) => {
   } else {
     formData.value.agreementLink = JSON.stringify(docs.map(d => d.originalUrl));
   }
+};
+
+// Dokumen legacy di /uploads tidak lagi disajikan publik oleh backend
+// (mount express.static dihapus). Preview/anchor memakai tautan bertanda
+// tangan HMAC yang berlaku 10 menit, diminta lewat endpoint terautentikasi
+// GET /files/agreements/:filename/signed-url. URL Supabase atau URL lain
+// dipakai apa adanya.
+const signedPreviewUrls = ref<Record<string, string>>({});
+const signedUrlLoading = ref<Record<string, boolean>>({});
+const signedUrlFailed = ref<Record<string, boolean>>({});
+const signedUrlFetchedAt = ref<Record<string, number>>({});
+
+const isLegacyAgreementDoc = (doc: AgreementDoc) => {
+  const raw = (doc.originalUrl || '').trim();
+  return raw.startsWith('/uploads/') || raw.includes('/uploads/agreements/');
+};
+
+const agreementFileName = (doc: AgreementDoc) => {
+  try {
+    const pathPart = new URL(doc.fullUrl).pathname;
+    return decodeURIComponent(pathPart.split('/').pop() || '');
+  } catch {
+    return '';
+  }
+};
+
+const previewUrlFor = (doc: AgreementDoc) => {
+  if (!isLegacyAgreementDoc(doc)) return doc.fullUrl;
+  return signedPreviewUrls.value[doc.originalUrl] || '';
+};
+
+const requestSignedUrl = async (doc: AgreementDoc, force = false) => {
+  const key = doc.originalUrl;
+  if (!isLegacyAgreementDoc(doc) || signedUrlLoading.value[key]) return;
+  if (!force && signedPreviewUrls.value[key]) return;
+  const filename = agreementFileName(doc);
+  if (!filename) {
+    signedUrlFailed.value[key] = true;
+    return;
+  }
+  signedUrlLoading.value[key] = true;
+  signedUrlFailed.value[key] = false;
+  try {
+    const signedPath = await employeeApi.getAgreementSignedUrl(filename);
+    signedPreviewUrls.value[key] = formatSingleUrl(signedPath);
+    signedUrlFetchedAt.value[key] = Date.now();
+  } catch (error) {
+    console.error('Gagal membuat tautan dokumen:', error);
+    signedUrlFailed.value[key] = true;
+  } finally {
+    signedUrlLoading.value[key] = false;
+  }
+};
+
+// Minta signed URL begitu dokumen legacy muncul di daftar (saat data
+// karyawan selesai dimuat atau saat agreementLink diubah manual).
+watch(agreementDocs, (docs) => {
+  const keys = new Set(docs.map((d) => d.originalUrl));
+  Object.keys(signedPreviewUrls.value).forEach((k) => {
+    if (!keys.has(k)) delete signedPreviewUrls.value[k];
+  });
+  Object.keys(signedUrlFailed.value).forEach((k) => {
+    if (!keys.has(k)) delete signedUrlFailed.value[k];
+  });
+  docs.forEach((doc) => {
+    void requestSignedUrl(doc);
+  });
+}, { immediate: true });
+
+// Tautan berlaku 10 menit. Kalau anchor diklik saat tautan sudah hampir
+// kedaluwarsa, minta yang baru dulu lalu buka di tab baru.
+const openAgreementDoc = async (doc: AgreementDoc, event: MouseEvent) => {
+  if (!isLegacyAgreementDoc(doc)) return;
+  const fetchedAt = signedUrlFetchedAt.value[doc.originalUrl] || 0;
+  if (Date.now() - fetchedAt < 9 * 60 * 1000) return;
+  event.preventDefault();
+  await requestSignedUrl(doc, true);
+  const url = previewUrlFor(doc);
+  if (url) window.open(url, '_blank', 'noopener,noreferrer');
 };
 
 const fullAgreementUrl = computed(() => {
