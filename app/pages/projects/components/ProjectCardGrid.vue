@@ -49,7 +49,7 @@
 
         <div class="flex items-center gap-2">
           <span class="text-xs text-muted-foreground flex items-center gap-1.5">
-            <Calendar class="w-3.5 h-3.5 text-muted-foreground" />
+            <Calendar class="w-4 h-4 shrink-0 text-muted-foreground" />
             {{ formatDate(project.dueDate) }}
           </span>
 
@@ -141,14 +141,14 @@ const getProgressColor = (health: ProjectHealth) => {
   }
 }
 
-const formatDate = (dateStr: string) => {
-  try {
-    const [year, month, day] = dateStr.split('-')
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
-    return `${day} ${months[parseInt(month) - 1]}`
-  } catch {
-    return dateStr
-  }
+const formatDate = (dateStr?: string | null) => {
+  // Backend mengirim dueDate "" bila proyek tidak punya deadline.
+  if (!dateStr) return 'Belum ada deadline'
+  const [year, month, day] = dateStr.slice(0, 10).split('-')
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
+  const monthLabel = months[parseInt(month) - 1]
+  if (!year || !monthLabel || !day) return 'Belum ada deadline'
+  return `${day} ${monthLabel} ${year}`
 }
 </script>
 

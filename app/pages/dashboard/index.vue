@@ -45,6 +45,10 @@
 
     <template v-else>
       <!-- Stats Section -->
+      <div v-if="dashboard.statsError.value" class="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300">
+        <p>Statistik belum bisa dimuat. {{ dashboard.statsError.value }}</p>
+        <button type="button" class="font-semibold underline underline-offset-4" @click="dashboard.fetchStats()">Coba lagi</button>
+      </div>
       <StatsSection :stats="stats" />
 
       <!-- Attendance logs, Clock Widget, Calendar -->

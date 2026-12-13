@@ -27,7 +27,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="space-y-2">
               <Label for="npk" class="text-slate-600 font-medium ml-1">NPK (Nomor Pegawai Kreavoks)</Label>
-              <Input id="npk" v-model="formData.npk" required placeholder="Contoh: KV-0016" class="border-slate-200 focus:ring-kv-primary" />
+              <Input id="npk" v-model="formData.npk" placeholder="Contoh: KV-0016 (opsional)" class="border-slate-200 focus:ring-kv-primary" />
             </div>
             <div class="space-y-2">
               <Label for="name" class="text-slate-600 font-medium ml-1">Nama Lengkap</Label>
@@ -41,9 +41,9 @@
               <Label for="phone" class="text-slate-600 font-medium ml-1">No. Telepon / WhatsApp</Label>
               <Input id="phone" v-model="formData.phone" required placeholder="08xxxxxxxxxx" class="border-slate-200 focus:ring-kv-primary" />
             </div>
-            <div class="space-y-2">
-              <Label for="birthDate" class="text-slate-600 font-medium ml-1">Tanggal Lahir</Label>
-              <Input id="birthDate" v-model="formData.birthDate" type="date" required class="border-slate-200 focus:ring-kv-primary" />
+            <div v-if="formData.roleName === 'INTERN'" class="space-y-2">
+              <Label for="institution" class="text-slate-600 font-medium ml-1">Institusi / Universitas</Label>
+              <Input id="institution" v-model="formData.institution" placeholder="Asal kampus atau sekolah (opsional)" class="border-slate-200 focus:ring-kv-primary" />
             </div>
             <div class="space-y-2 md:col-span-2">
               <Label for="address" class="text-slate-600 font-medium ml-1">Alamat Domisili</Label>
@@ -64,6 +64,19 @@
         </CardHeader>
         <CardContent class="p-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <Label for="roleName" class="text-slate-600 font-medium ml-1">Role Sistem</Label>
+              <Select v-model="formData.roleName">
+                <SelectTrigger class="rounded-3xl h-11 border-slate-200 focus:ring-kv-primary">
+                  <SelectValue placeholder="Pilih Role" />
+                </SelectTrigger>
+                <SelectContent class="rounded-3xl">
+                  <SelectItem value="INTERN">Intern / Magang</SelectItem>
+                  <SelectItem value="MENTOR">Mentor / Karyawan</SelectItem>
+                  <SelectItem value="ADMIN">Admin</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
             <div class="space-y-2">
               <Label for="department" class="text-slate-600 font-medium ml-1">Departemen</Label>
               <Select v-model="formData.department">
@@ -92,28 +105,32 @@
               <Input v-else id="position" v-model="formData.position" required placeholder="Jabatan spesifik" class="border-slate-200 focus:ring-kv-primary rounded-3xl h-11" />
             </div>
             <div class="space-y-2">
-              <Label for="joinDate" class="text-slate-600 font-medium ml-1">Tanggal Bergabung</Label>
-              <Input id="joinDate" v-model="formData.joinDate" type="date" required class="border-slate-200 focus:ring-kv-primary" />
+              <Label for="joinDate" class="text-slate-600 font-medium ml-1">Tanggal Mulai Kontrak</Label>
+              <Input id="joinDate" v-model="formData.joinDate" type="date" class="border-slate-200 focus:ring-kv-primary" />
             </div>
             <div class="space-y-2">
-              <Label for="employmentType" class="text-slate-600 font-medium ml-1">Jenis Kontrak</Label>
-              <Select v-model="formData.employmentType">
-                <SelectTrigger class="rounded-3xl h-11 border-slate-200 focus:ring-kv-primary">
-                  <SelectValue placeholder="Pilih Jenis Kontrak" />
-                </SelectTrigger>
-                <SelectContent class="rounded-3xl">
-                  <SelectItem v-for="type in employmentTypes" :key="type.value" :value="type.value">
-                    {{ type.label }}
-                  </SelectItem>
-                </SelectContent>
-              </Select>
+              <Label for="endDate" class="text-slate-600 font-medium ml-1">Tanggal Selesai Kontrak</Label>
+              <Input id="endDate" v-model="formData.endDate" type="date" class="border-slate-200 focus:ring-kv-primary" />
+              <p class="text-xs text-slate-400 ml-1">Kosongkan bila karyawan tetap (lifetime). Isi keduanya agar persentase kehadiran di dashboard terhitung.</p>
             </div>
-            <div class="space-y-2">
-              <Label for="salary" class="text-slate-600 font-medium ml-1">Gaji Pokok (IDR)</Label>
-              <div class="relative">
-                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">Rp</span>
-                <Input id="salary" v-model="formData.salary" type="number" required class="pl-12 border-slate-200 focus:ring-kv-primary" />
+            <div class="space-y-2 md:col-span-2">
+              <Label for="password" class="text-slate-600 font-medium ml-1">Password Awal</Label>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="relative flex-1 min-w-[220px]">
+                  <Input id="password" v-model="formData.password" :type="showPassword ? 'text' : 'password'" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" class="border-slate-200 focus:ring-kv-primary pr-11" />
+                  <Button type="button" variant="ghost" size="icon" class="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 text-slate-400" :aria-label="showPassword ? 'Sembunyikan password' : 'Tampilkan password'" @click="showPassword = !showPassword">
+                    <EyeOff v-if="showPassword" class="h-4 w-4" />
+                    <Eye v-else class="h-4 w-4" />
+                  </Button>
+                </div>
+                <Button type="button" variant="outline" class="gap-2 border-slate-200" @click="generatePassword">
+                  <RefreshCw class="h-4 w-4" /> Buat Acak
+                </Button>
+                <Button type="button" variant="outline" class="gap-2 border-slate-200" :disabled="!formData.password" @click="copyPassword">
+                  <Copy class="h-4 w-4" /> Salin
+                </Button>
               </div>
+              <p class="text-xs text-slate-400 ml-1">Sampaikan password awal ini ke karyawan baru dan minta ia menggantinya setelah login pertama.</p>
             </div>
           </div>
         </CardContent>
@@ -133,12 +150,15 @@
 </template>
 
 <script setup lang="ts">
-import { 
-  ArrowLeft, 
-  Save, 
-  RefreshCw, 
-  UserCircle, 
-  Briefcase 
+import {
+  ArrowLeft,
+  Save,
+  RefreshCw,
+  UserCircle,
+  Briefcase,
+  Eye,
+  EyeOff,
+  Copy
 } from 'lucide-vue-next'
 import { Button } from '~/components/ui/button'
 import { Input } from '~/components/ui/input'
@@ -160,18 +180,21 @@ definePageMeta({
 
 const loading = ref(false);
 
+const showPassword = ref(false);
+
 const formData = ref({
   npk: "",
   name: "",
   email: "",
   phone: "",
-  birthDate: "",
+  institution: "",
   address: "",
+  roleName: "",
   department: "",
   position: "",
   joinDate: "",
-  employmentType: "",
-  salary: 0,
+  endDate: "",
+  password: "",
 });
 
 const departmentGroups: Record<string, string[]> = {
@@ -193,17 +216,53 @@ watch(() => formData.value.department, () => {
   formData.value.position = ""; // Reset position when department changes
 });
 
-const employmentTypes = [
-  { value: "permanent", label: "Karyawan Tetap" },
-  { value: "contract", label: "Karyawan Kontrak" },
-  { value: "intern", label: "Magang / Internship" },
-  { value: "graduate", label: "Graduate / Alumni" },
-];
+const generatePassword = () => {
+  // Password awal acak yang kuat; ditampilkan agar admin bisa menyampaikannya.
+  const groups = ["ABCDEFGHJKLMNPQRSTUVWXYZ", "abcdefghijkmnpqrstuvwxyz", "23456789", "!@#$%*?"]
+  const all = groups.join("")
+  const pick = (chars: string) => {
+    const buf = new Uint32Array(1)
+    crypto.getRandomValues(buf)
+    return chars[buf[0] % chars.length]
+  }
+  const chars = groups.map(pick)
+  while (chars.length < 14) chars.push(pick(all))
+  // Fisher-Yates dengan sumber acak kriptografis
+  for (let i = chars.length - 1; i > 0; i--) {
+    const buf = new Uint32Array(1)
+    crypto.getRandomValues(buf)
+    const j = buf[0] % (i + 1)
+    ;[chars[i], chars[j]] = [chars[j], chars[i]]
+  }
+  formData.value.password = chars.join("")
+  showPassword.value = true
+}
+
+const copyPassword = async () => {
+  try {
+    await navigator.clipboard.writeText(formData.value.password)
+    toast.success("Password awal tersalin")
+  } catch {
+    toast.warning("Gagal menyalin", { description: "Salin password awal secara manual dari kolomnya." })
+  }
+}
 
 const submitForm = async () => {
-  if (!formData.value.department || !formData.value.employmentType) {
+  if (!formData.value.roleName || !formData.value.department) {
     toast.warning("Peringatan", {
-      description: "Mohon pilih departemen dan jenis kontrak"
+      description: "Mohon pilih role sistem dan departemen"
+    })
+    return
+  }
+  if (formData.value.password.length < 8) {
+    toast.warning("Peringatan", {
+      description: "Password awal minimal 8 karakter"
+    })
+    return
+  }
+  if (formData.value.joinDate && formData.value.endDate && formData.value.endDate < formData.value.joinDate) {
+    toast.warning("Peringatan", {
+      description: "Tanggal selesai kontrak tidak boleh sebelum tanggal mulai"
     })
     return
   }
@@ -211,18 +270,51 @@ const submitForm = async () => {
   loading.value = true;
   try {
     const api = useApi();
-    await api("/users", {
+    // Kontrak POST /users: email, password, roleName, fullName wajib;
+    // phone/institution/address/department/position/status opsional.
+    const res: any = await api("/users", {
       method: "POST",
-      body: formData.value,
+      body: {
+        email: formData.value.email.trim(),
+        password: formData.value.password,
+        roleName: formData.value.roleName,
+        fullName: formData.value.name.trim(),
+        phone: formData.value.phone || undefined,
+        institution: formData.value.roleName === "INTERN" ? (formData.value.institution || undefined) : undefined,
+        address: formData.value.address || undefined,
+        department: formData.value.department,
+        position: formData.value.position || undefined,
+        status: "ACTIVE",
+      },
     });
+
+    // NPK dan tanggal kontrak tidak diterima POST /users; simpan lewat PUT /users/:id.
+    const newId = res?.data?.id
+    const profilePatch: Record<string, string> = {}
+    if (formData.value.npk) profilePatch.npk = formData.value.npk
+    if (formData.value.joinDate) profilePatch.startDate = formData.value.joinDate
+    if (formData.value.endDate) profilePatch.endDate = formData.value.endDate
+    if (newId && Object.keys(profilePatch).length > 0) {
+      try {
+        await api(`/users/${newId}`, { method: "PUT", body: profilePatch })
+      } catch (patchError) {
+        console.error("User created but profile patch failed:", patchError)
+        toast.warning("Akun dibuat, detail belum tersimpan", {
+          description: `Akun ${formData.value.name} berhasil dibuat, tetapi NPK/tanggal kontrak gagal disimpan. Lengkapi lewat halaman Edit.`
+        })
+        navigateTo("/employee")
+        return
+      }
+    }
+
     toast.success("Berhasil", {
       description: `Karyawan ${formData.value.name} berhasil ditambahkan!`
     });
     navigateTo("/employee");
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error adding employee:", error);
     toast.error("Gagal", {
-      description: "Terjadi kesalahan saat menambahkan karyawan"
+      description: error?.data?.message || "Terjadi kesalahan saat menambahkan karyawan"
     });
   } finally {
     loading.value = false;
