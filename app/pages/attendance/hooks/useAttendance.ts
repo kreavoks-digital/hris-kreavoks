@@ -213,7 +213,7 @@ export const useAttendance = () => {
       toast.success("Logbook berhasil dihapus")
     } catch (err: any) {
       toast.error("Gagal menghapus logbook", {
-        description: err?.message || "Terjadi kesalahan.",
+        description: err?.data?.message || err?.message || "Terjadi kesalahan.",
       })
     }
   }

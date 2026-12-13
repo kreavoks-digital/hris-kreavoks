@@ -6,7 +6,7 @@ import { useDashboardLeaves } from './useDashboardLeaves'
 import { useDashboardClock } from './useDashboardClock'
 
 export const useDashboard = () => {
-  const { stats, fetchStats } = useDashboardStats()
+  const { stats, statsError, fetchStats } = useDashboardStats()
   const { logbooks, logbookFilterMonth, logbookFilterYear, fetchLogbooks, updateLogbook } = useDashboardLogbook()
   const { currentTime, stopClockTimer } = useDashboardClock()
   const { 
@@ -55,6 +55,8 @@ export const useDashboard = () => {
   return {
     isLoading,
     stats,
+    statsError,
+    fetchStats,
     attendanceLogs,
     selectedDate,
     selectedDateVal,

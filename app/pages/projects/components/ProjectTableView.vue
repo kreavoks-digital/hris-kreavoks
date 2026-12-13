@@ -89,8 +89,8 @@
             <!-- Deadline -->
             <TableCell class="py-4">
               <div class="flex items-center gap-1.5 text-sm text-foreground/80">
-                <Calendar class="h-3.5 w-3.5 text-muted-foreground" />
-                <span>{{ formatDate(project.dueDate) }}</span>
+                <Calendar class="h-[18px] w-[18px] shrink-0 text-muted-foreground" />
+                <span :class="{ 'text-muted-foreground': !project.dueDate }">{{ formatDate(project.dueDate) }}</span>
               </div>
             </TableCell>
 
@@ -254,14 +254,14 @@ const getProgressColor = (health: ProjectHealth) => {
   }
 }
 
-const formatDate = (dateStr: string) => {
-  try {
-    const [year, month, day] = dateStr.split('-')
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
-    return `${day} ${months[parseInt(month) - 1]} ${year}`
-  } catch {
-    return dateStr
-  }
+const formatDate = (dateStr?: string | null) => {
+  // Backend mengirim dueDate "" bila proyek tidak punya deadline.
+  if (!dateStr) return 'Belum ada deadline'
+  const [year, month, day] = dateStr.slice(0, 10).split('-')
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
+  const monthLabel = months[parseInt(month) - 1]
+  if (!year || !monthLabel || !day) return 'Belum ada deadline'
+  return `${day} ${monthLabel} ${year}`
 }
 </script>
 
