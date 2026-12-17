@@ -389,6 +389,13 @@
       class="tiptap-wrapper"
     />
 
+    <div
+      v-if="compressingCount > 0"
+      class="absolute bottom-3 right-3 z-30 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground shadow-sm"
+    >
+      Mengompres gambar...
+    </div>
+
     <!-- Menu Format Cepat Popover (Slash Command Menu) -->
     <div
       v-if="showSlashMenu && filteredMenuItems.length > 0"
@@ -501,6 +508,7 @@ import Placeholder from '@tiptap/extension-placeholder'
 import Link from '@tiptap/extension-link'
 import { Image } from '@tiptap/extension-image'
 import ResizableImageView from './ResizableImageView.vue'
+import { compressImageToDataUrl } from '~/utils/compressImage'
 import { Table, TableRow, TableCell, TableHeader } from '@tiptap/extension-table'
 import TaskList from '@tiptap/extension-task-list'
 import TaskItem from '@tiptap/extension-task-item'
@@ -615,18 +623,28 @@ const triggerImageUpload = () => {
   fileInputRef.value?.click()
 }
 
+// Gambar dikompres dulu (resize + WebP/JPEG) sebelum masuk catatan
+// sebagai base64, supaya catatan tidak makan ruang.
+const compressingCount = ref(0)
+const insertImageFile = async (file: File, pos?: number) => {
+  compressingCount.value++
+  try {
+    const src = await compressImageToDataUrl(file)
+    if (src && editor.value) {
+      const chain = editor.value.chain().focus()
+      if (pos !== undefined) chain.setTextSelection(pos)
+      chain.setImage({ src }).run()
+    }
+  } finally {
+    compressingCount.value--
+  }
+}
+
 const onFileSelected = (e: Event) => {
   const target = e.target as HTMLInputElement
   const file = target.files?.[0]
   if (file) {
-    const reader = new FileReader()
-    reader.onload = (ev) => {
-      const src = ev.target?.result as string
-      if (src && editor.value) {
-        editor.value.chain().focus().setImage({ src }).run()
-      }
-    }
-    reader.readAsDataURL(file)
+    void insertImageFile(file)
     target.value = ''
   }
 }
@@ -956,14 +974,7 @@ const editor = useEditor({
         if (item.type.startsWith('image/')) {
           const file = item.getAsFile()
           if (file) {
-            const reader = new FileReader()
-            reader.onload = (e) => {
-              const src = e.target?.result as string
-              if (src && editor.value) {
-                editor.value.chain().focus().setImage({ src }).run()
-              }
-            }
-            reader.readAsDataURL(file)
+            void insertImageFile(file)
             return true
           }
         }
@@ -974,19 +985,8 @@ const editor = useEditor({
       if (!moved && event.dataTransfer?.files?.length) {
         const file = event.dataTransfer.files[0]
         if (file && file.type.startsWith('image/')) {
-          const reader = new FileReader()
-          reader.onload = (e) => {
-            const src = e.target?.result as string
-            if (src && editor.value) {
-              const coordinates = view.posAtCoords({ left: event.clientX, top: event.clientY })
-              if (coordinates) {
-                editor.value.chain().focus().setTextSelection(coordinates.pos).setImage({ src }).run()
-              } else {
-                editor.value.chain().focus().setImage({ src }).run()
-              }
-            }
-          }
-          reader.readAsDataURL(file)
+          const coordinates = view.posAtCoords({ left: event.clientX, top: event.clientY })
+          void insertImageFile(file, coordinates?.pos)
           return true
         }
       }
