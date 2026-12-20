@@ -190,6 +190,10 @@ onMounted(() => {
   if (route.query.category) {
     categoryFilter.value = String(route.query.category)
   }
+  // Dari global search: /projects?q=<nama proyek>
+  if (route.query.q) {
+    searchQuery.value = String(route.query.q)
+  }
 })
 
 const {

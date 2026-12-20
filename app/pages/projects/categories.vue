@@ -211,7 +211,7 @@
               placeholder="Contoh: AI_ML"
               required
               :disabled="isEditing && editingCategory?.isDefault"
-              class="rounded-xl sm:rounded-2xl h-11 border-border bg-background px-3.5 text-sm font-mono uppercase"
+              class="rounded-xl sm:rounded-2xl h-11 border-border bg-background px-3.5 text-sm font-mono"
             />
             <p class="text-[11px] text-muted-foreground">
               Digunakan sebagai identifier unik pada database dan filter URL.

@@ -116,7 +116,7 @@ const filteredProjects = computed(() => {
     <!-- 3. Projects List Tree (Ala ClickUp) -->
     <div class="flex-1 overflow-y-auto p-2 space-y-1">
       <template v-if="!isCollapsed">
-        <div class="px-2 pt-1 pb-1 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
+        <div class="px-2 pt-1 pb-1 text-[10px] font-semibold text-muted-foreground flex items-center justify-between">
           <span>Daftar Proyek Anda</span>
           <span v-if="isLoading" class="animate-pulse text-[9px] text-primary">Memuat...</span>
         </div>

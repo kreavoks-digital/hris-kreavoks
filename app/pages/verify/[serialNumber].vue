@@ -207,7 +207,7 @@
                   class="w-14 h-14 object-contain rounded-2xl bg-white p-1 border border-border/60 shadow-sm"
                 />
                 <div>
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-kv-primary">
+                  <div class="text-[11px] font-bold text-kv-primary">
                     Kreavoks Digital Agency &amp; Edutech
                   </div>
                   <h2 class="text-xl sm:text-2xl font-extrabold text-foreground">
@@ -221,7 +221,7 @@
 
               <!-- Serial Number Pill Badge -->
               <div class="bg-muted/60 dark:bg-muted/30 border border-border rounded-2xl px-4 py-3 text-right">
-                <div class="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <div class="text-[10px] font-semibold text-muted-foreground">
                   Nomor Seri Sertifikat
                 </div>
                 <div class="font-mono text-sm sm:text-base font-extrabold text-kv-primary select-all">
@@ -235,7 +235,7 @@
               
               <!-- Left Column: Personal Information -->
               <div class="space-y-4">
-                <div class="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <div class="text-xs font-bold text-muted-foreground flex items-center gap-1.5">
                   <User class="w-3.5 h-3.5 text-kv-primary" />
                   Identitas Penerima
                 </div>
@@ -274,7 +274,7 @@
 
               <!-- Right Column: Period & Timeline -->
               <div class="space-y-4">
-                <div class="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <div class="text-xs font-bold text-muted-foreground flex items-center gap-1.5">
                   <Calendar class="w-3.5 h-3.5 text-kv-primary" />
                   Waktu &amp; Tanggal Pelaksanaan
                 </div>
@@ -317,7 +317,7 @@
 
             <!-- Official Statement Box -->
             <div v-if="certificate.statementText" class="space-y-2">
-              <div class="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+              <div class="text-xs font-bold text-muted-foreground flex items-center gap-1.5">
                 <Award class="w-3.5 h-3.5 text-kv-primary" />
                 Pernyataan Resmi
               </div>
@@ -328,7 +328,7 @@
 
             <!-- Assessment / Scores Breakdown (Interns) -->
             <div class="space-y-3">
-              <div class="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
+              <div class="text-xs font-bold text-muted-foreground flex items-center justify-between">
                 <span class="flex items-center gap-1.5">
                   <Sparkles class="w-3.5 h-3.5 text-kv-primary" />
                   Transkrip &amp; Rekapitulasi Penilaian
@@ -377,7 +377,7 @@
 
                 <!-- 5. Final Predicate (Grade) -->
                 <div class="col-span-2 sm:col-span-1 bg-gradient-to-br from-kv-primary/10 to-indigo-500/10 border border-kv-primary/30 rounded-2xl p-3 text-center flex flex-col justify-center items-center">
-                  <div class="text-[11px] font-bold text-kv-primary uppercase">Predikat Akhir</div>
+                  <div class="text-[11px] font-bold text-kv-primary">Predikat Akhir</div>
                   <div class="text-2xl font-black text-kv-primary mt-0.5">
                     Grade {{ certificate.finalGrade || 'A' }}
                   </div>
@@ -390,7 +390,7 @@
               
               <!-- Signatory Info (2 cols on md) -->
               <div class="md:col-span-2 space-y-2">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                <div class="text-[11px] font-bold text-muted-foreground">
                   Otoritas Pengesahan
                 </div>
                 <div class="space-y-0.5">

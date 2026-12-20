@@ -57,8 +57,8 @@
           :title="isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
           class="absolute -right-3.5 top-[20px] hidden lg:flex w-7 h-7 bg-background border border-border rounded-lg items-center justify-center text-muted-foreground hover:text-kv-primary hover:border-kv-primary transition-all shadow-sm z-50 cursor-pointer"
         >
-          <ChevronLeft v-if="!isCollapsed" class="w-4 h-4" stroke-width="2" />
-          <ChevronRight v-else class="w-4 h-4" stroke-width="2" />
+          <ChevronLeft v-if="!isCollapsed" class="w-6 h-6" stroke-width="2" />
+          <ChevronRight v-else class="w-6 h-6" stroke-width="2" />
         </button>
       </div>
 
@@ -109,7 +109,7 @@
                 <component
                   :is="item.icon"
                   :class="[
-                    'shrink-0 transition-colors w-5 h-5',
+                    'shrink-0 transition-colors w-6 h-6',
                     (item.children ? route.path.startsWith(item.to) : route.path === item.to) ? 'text-white' : 'text-muted-foreground/70 group-hover/nav-item:text-accent-foreground'
                   ]"
                   stroke-width="1.75"
@@ -141,8 +141,8 @@
                 <!-- Chevron for children when expanded -->
                 <Transition name="sidebar-label">
                   <div v-if="!isCollapsed && item.children" class="ml-auto opacity-70">
-                    <ChevronDown v-if="route.path.startsWith(item.to)" class="w-4 h-4" />
-                    <ChevronRight v-else class="w-4 h-4" />
+                    <ChevronDown v-if="route.path.startsWith(item.to)" class="w-6 h-6" />
+                    <ChevronRight v-else class="w-6 h-6" />
                   </div>
                 </Transition>
               </NuxtLink>
@@ -177,7 +177,7 @@
                   <!-- Flyout Header: Parent icon, title & badge -->
                   <div class="px-2.5 py-1.5 flex items-center justify-between border-b border-border/50 mb-1.5">
                     <div class="flex items-center gap-2 min-w-0">
-                      <component :is="item.icon" class="w-4 h-4 text-kv-primary shrink-0" stroke-width="2" />
+                      <component :is="item.icon" class="w-6 h-6 text-kv-primary shrink-0" stroke-width="2" />
                       <span class="text-xs font-semibold text-foreground tracking-tight truncate">{{ item.name }}</span>
                     </div>
                     <span class="text-[10px] font-medium text-muted-foreground bg-muted px-1.5 py-0.5 rounded-md shrink-0">
@@ -245,7 +245,7 @@
             @click="isMobileOpen = true"
             class="lg:hidden w-9 h-9 flex items-center justify-center rounded-xl border border-border text-muted-foreground hover:border-kv-primary hover:text-kv-primary transition-all shrink-0 cursor-pointer shadow-xs"
           >
-            <Menu class="h-4 w-4" stroke-width="1.75" />
+            <Menu class="h-6 w-6" stroke-width="1.75" />
           </button>
 
           <!-- Dashboard Specific -->
@@ -260,7 +260,7 @@
           <template v-else>
             <nav class="flex items-center gap-1.5 text-xs text-muted-foreground min-w-0 flex-1" aria-label="Breadcrumbs">
               <template v-for="(crumb, idx) in breadcrumbs" :key="idx">
-                <ChevronRight v-if="idx > 0" class="h-3 w-3 shrink-0 text-muted-foreground/50" />
+                <ChevronRight v-if="idx > 0" class="h-6 w-6 shrink-0 text-muted-foreground/50" />
                 <span
                   :class="[
                     'truncate',
@@ -281,12 +281,12 @@
           <!-- Global Search Rekan Kerja (ala Microsoft Teams) -->
           <button
             @click="openSearchModal"
-            class="flex items-center justify-center sm:justify-start gap-2 h-9 w-9 sm:h-auto sm:w-52 md:w-60 px-0 sm:px-3 py-0 sm:py-1.5 rounded-full sm:rounded-3xl bg-muted/40 hover:bg-muted border border-border text-xs text-muted-foreground transition-colors text-left cursor-pointer shrink-0"
-            title="Cari rekan kerja (Ctrl + K)"
+            class="flex items-center justify-center sm:justify-start gap-2 h-11 w-11 sm:h-auto sm:w-52 md:w-60 px-0 sm:px-3 py-0 sm:py-1.5 rounded-full sm:rounded-3xl bg-muted/40 hover:bg-muted border border-border text-xs text-muted-foreground transition-colors text-left cursor-pointer shrink-0"
+            title="Cari karyawan, proyek, tugas, agenda, atau surat (Ctrl + K)"
           >
-            <Search class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0 text-muted-foreground" />
-            <span class="hidden sm:inline truncate flex-1">Cari rekan kerja...</span>
-            <kbd class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-background border border-border font-mono text-[10px]">Ctrl+K</kbd>
+            <Search class="h-6 w-6 shrink-0 text-muted-foreground" />
+            <span class="hidden sm:inline truncate flex-1">Cari karyawan, proyek, tugas...</span>
+            <kbd class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-background border border-border text-xs">Ctrl+K</kbd>
           </button>
 
           <!-- Notification Bell -->
@@ -304,7 +304,7 @@
                 </Avatar>
                 <!-- Status indicator dot on avatar -->
                 <div class="absolute -bottom-0.5 -right-0.5">
-                  <StatusIndicator :status="presence.effectiveStatus" size="md" />
+                  <StatusIndicator :status="presence.effectiveStatus" size="xl" />
                 </div>
               </div>
               <div class="hidden md:flex flex-col items-start gap-0">
@@ -324,7 +324,7 @@
                   class="flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-accent focus:bg-accent focus:text-accent-foreground rounded-xl group transition-colors"
                   @click="user?.id && viewProfile(user.id)"
                 >
-                  <UserCircle class="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                  <UserCircle class="h-6 w-6 text-muted-foreground group-hover:text-primary transition-colors" />
                   <span class="text-sm font-medium">Profil Saya</span>
                 </DropdownMenuItem>
 
@@ -332,7 +332,7 @@
                 <DropdownMenuSub>
                   <DropdownMenuSubTrigger class="flex items-center justify-between px-3 py-2 cursor-pointer hover:bg-accent focus:bg-accent rounded-xl group transition-colors">
                     <div class="flex items-center gap-3">
-                      <StatusIndicator :status="presence.effectiveStatus" size="sm" />
+                      <StatusIndicator :status="presence.effectiveStatus" size="xl" />
                       <span class="text-sm font-medium">{{ currentConfig.label }}</span>
                     </div>
                   </DropdownMenuSubTrigger>
@@ -343,9 +343,9 @@
                       class="flex items-center gap-2.5 px-3 py-2 cursor-pointer hover:bg-accent rounded-xl"
                       @click="setStatus(opt.key)"
                     >
-                      <StatusIndicator :status="opt.key" size="sm" />
+                      <StatusIndicator :status="opt.key" size="xl" />
                       <span class="text-sm flex-1">{{ opt.label }}</span>
-                      <Check v-if="presence.customStatus === opt.key" class="w-3.5 h-3.5 text-kv-primary" />
+                      <Check v-if="presence.customStatus === opt.key" class="w-6 h-6 text-kv-primary" />
                     </DropdownMenuItem>
 
                     <DropdownMenuSeparator class="my-1 border-border/50" />
@@ -354,7 +354,7 @@
                       class="flex items-center gap-2.5 px-3 py-2 cursor-pointer hover:bg-accent rounded-xl text-muted-foreground"
                       @click="resetStatus"
                     >
-                      <RotateCcw class="w-3.5 h-3.5" />
+                      <RotateCcw class="w-6 h-6" />
                       <span class="text-sm">Reset status (Otomatis)</span>
                     </DropdownMenuItem>
                   </DropdownMenuSubContent>
@@ -366,8 +366,8 @@
                   @click="toggleDark()"
                 >
                   <div class="flex items-center gap-3">
-                    <Sun v-if="!isDark" class="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                    <Moon v-else class="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <Sun v-if="!isDark" class="h-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <Moon v-else class="h-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
                     <span class="text-sm font-medium">Mode Tampilan</span>
                   </div>
                   <span class="text-xs text-muted-foreground font-normal">
@@ -378,7 +378,7 @@
                 <DropdownMenuSeparator class="mx-2 my-1" />
 
                 <DropdownMenuItem class="flex items-center gap-3 px-3 py-2 cursor-pointer text-destructive hover:bg-destructive/10 focus:bg-destructive/10 focus:text-destructive rounded-xl group transition-colors" @click="logout">
-                  <LogOut class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  <LogOut class="h-6 h-6 transition-transform group-hover:translate-x-0.5" />
                   <span class="text-sm font-medium">Log out</span>
                 </DropdownMenuItem>
               </div>

@@ -159,7 +159,7 @@ function cancelSubtask() {
             class="w-2.5 h-2.5 rounded-full shrink-0 shadow-xs"
             :style="{ backgroundColor: col.color }"
           />
-          <span class="text-xs font-bold text-foreground tracking-wide uppercase">
+          <span class="text-xs font-bold text-foreground">
             {{ col.label }}
           </span>
           <span

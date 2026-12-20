@@ -70,7 +70,7 @@
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-2xl bg-kv-primary text-white flex flex-col items-center justify-center font-bold shrink-0">
-            <span class="text-xs uppercase leading-none font-medium opacity-90">{{ getDayShortName(activeMobileDate) }}</span>
+            <span class="text-xs leading-none font-medium opacity-90">{{ getDayShortName(activeMobileDate) }}</span>
             <span class="text-base leading-tight font-extrabold">{{ activeMobileDate.getDate() }}</span>
           </div>
           <div>

@@ -40,7 +40,7 @@
 
       <!-- Legend -->
       <div class="mt-4 pt-3 border-t border-border space-y-1.5">
-        <p class="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-1">Keterangan</p>
+        <p class="text-sm font-semibold text-muted-foreground mb-1">Keterangan</p>
         <div class="flex items-center gap-2 text-sm text-muted-foreground">
           <span class="h-1.5 w-1.5 rounded-full bg-blue-500 shrink-0" /> Agenda acara
         </div>

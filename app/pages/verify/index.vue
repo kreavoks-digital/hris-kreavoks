@@ -62,7 +62,7 @@
                 v-model="inputSerial"
                 type="text"
                 placeholder="Contoh: KWS-INTRN-011125-001"
-                class="w-full pl-10 pr-4 py-3 text-sm font-mono rounded-2xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-kv-primary/40 transition-all uppercase"
+                class="w-full pl-10 pr-4 py-3 text-sm font-mono rounded-2xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-kv-primary/40 transition-all"
                 required
                 autocomplete="off"
               />
