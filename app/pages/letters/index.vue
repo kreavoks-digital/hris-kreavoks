@@ -85,7 +85,7 @@
           <template v-else>
             <TableRow v-for="letter in regularLetters" :key="letter.id" class="border-border hover:bg-muted/50 transition-colors">
               <TableCell class="font-medium text-foreground whitespace-nowrap">
-                <Badge variant="outline" class="font-mono">
+                <Badge variant="outline">
                   {{ letter.letterNumber }}
                 </Badge>
               </TableCell>
