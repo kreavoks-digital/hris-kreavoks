@@ -1,4 +1,4 @@
-import { Badge } from "@kreavoks/kreaui"
+import Badge from "./Badge.vue"
 import type { BadgeProps } from "@kreavoks/kreaui"
 
 export { Badge }
