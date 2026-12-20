@@ -32,7 +32,7 @@
         <div
           style="position: absolute; top: 114px; left: 63px; width: 192px; height: 26px; display: flex; align-items: center; justify-content: center; text-align: center; background: transparent;"
         >
-          <span style="color: #ffffff; font-size: 11px; font-weight: 700; font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif; letter-spacing: 0.8px; text-transform: uppercase;">
+          <span style="color: #ffffff; font-size: 11px; font-weight: 700; font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif; letter-spacing: 0.8px; text-transform:;">
             {{ serialNumber || 'KWS-INTRN-011125-001' }}
           </span>
         </div>

@@ -3,12 +3,7 @@ import {
   X,
   Mail,
   Phone,
-  Building,
-  Briefcase,
-  IdCard,
-  Calendar,
   MessageCircle,
-  Clock,
   UserCheck,
   Users,
   Loader2,
@@ -89,7 +84,7 @@ const statusConfig = computed(() => {
             class="p-1.5 rounded-full text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
             aria-label="Tutup profil"
           >
-            <X class="w-4 h-4" />
+            <X class="w-6 h-6" />
           </button>
         </div>
 
@@ -126,7 +121,7 @@ const statusConfig = computed(() => {
                     class="w-full h-full object-cover"
                   />
                 </div>
-                <!-- Large Status Indicator Dot -->
+                <!-- Satu-satunya badge status, proporsional terhadap avatar -->
                 <div class="absolute bottom-0 right-0">
                   <StatusIndicator :status="profile.effectiveStatus" size="xl" />
                 </div>
@@ -149,41 +144,17 @@ const statusConfig = computed(() => {
                 </p>
 
                 <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs text-muted-foreground pt-1">
-                  <span class="flex items-center gap-1">
-                    <Building class="w-3.5 h-3.5" />
-                    {{ profile.department }}
-                  </span>
+                  <span>{{ profile.department }}</span>
                   <span>•</span>
-                  <span class="flex items-center gap-1">
-                    <IdCard class="w-3.5 h-3.5" />
-                    NPK: {{ profile.npk }}
-                  </span>
+                  <span>NPK: {{ profile.npk }}</span>
                 </div>
-              </div>
-            </div>
 
-            <!-- Presence & Status Message Box -->
-            <div
-              :class="[
-                'p-4 rounded-3xl border border-border flex items-center justify-between',
-                statusConfig.badgeBg,
-              ]"
-            >
-              <div class="flex items-center gap-3">
-                <StatusIndicator :status="profile.effectiveStatus" size="md" />
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-sm font-semibold text-foreground">
-                      {{ statusConfig.label }}
-                    </span>
-                    <span v-if="profile.statusMessage" class="text-sm text-muted-foreground">
-                      — "{{ profile.statusMessage }}"
-                    </span>
-                  </div>
-                  <p class="text-xs text-muted-foreground mt-0.5">
-                    {{ formatLastActive(profile.lastActiveAt, profile.effectiveStatus) }}
-                  </p>
-                </div>
+                <!-- Status cukup satu baris teks, ikonnya sudah ada di avatar -->
+                <p class="text-xs text-muted-foreground pt-1">
+                  <span :class="['font-medium', statusConfig.text]">{{ statusConfig.label }}</span>
+                  <span v-if="profile.statusMessage"> — "{{ profile.statusMessage }}"</span>
+                  <span> • {{ formatLastActive(profile.lastActiveAt, profile.effectiveStatus) }}</span>
+                </p>
               </div>
             </div>
 
@@ -191,7 +162,7 @@ const statusConfig = computed(() => {
             <div class="p-4 rounded-3xl border border-border bg-muted/20 space-y-2">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                  <UserCheck class="w-4 h-4 text-kv-primary" />
+                  <UserCheck class="w-6 h-6 text-kv-primary" />
                   <span class="text-sm font-semibold text-foreground">Presensi Hari Ini</span>
                 </div>
                 <span
@@ -237,8 +208,8 @@ const statusConfig = computed(() => {
                   :href="`mailto:${profile.email}`"
                   class="flex items-center gap-3 p-3 rounded-2xl border border-border bg-card hover:bg-accent transition-colors text-left"
                 >
-                  <div class="w-8 h-8 rounded-full bg-kv-primary/10 flex items-center justify-center shrink-0">
-                    <Mail class="w-4 h-4 text-kv-primary" />
+                  <div class="w-12 h-12 rounded-full bg-kv-primary/10 flex items-center justify-center shrink-0">
+                    <Mail class="w-6 h-6 text-kv-primary" />
                   </div>
                   <div class="min-w-0">
                     <span class="text-xs text-muted-foreground block">Email Kantor</span>
@@ -256,8 +227,8 @@ const statusConfig = computed(() => {
                   rel="noopener noreferrer"
                   class="flex items-center gap-3 p-3 rounded-2xl border border-border bg-card hover:bg-accent transition-colors text-left"
                 >
-                  <div class="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center shrink-0">
-                    <MessageCircle class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <div class="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center shrink-0">
+                    <MessageCircle class="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
                   </div>
                   <div class="min-w-0">
                     <span class="text-xs text-muted-foreground block">WhatsApp / Telp</span>
@@ -270,8 +241,8 @@ const statusConfig = computed(() => {
                   v-else
                   class="flex items-center gap-3 p-3 rounded-2xl border border-border bg-muted/30 text-left opacity-70"
                 >
-                  <div class="w-8 h-8 rounded-full bg-muted flex items-center justify-center shrink-0">
-                    <Phone class="w-4 h-4 text-muted-foreground" />
+                  <div class="w-12 h-12 rounded-full bg-muted flex items-center justify-center shrink-0">
+                    <Phone class="w-6 h-6 text-muted-foreground" />
                   </div>
                   <div class="min-w-0">
                     <span class="text-xs text-muted-foreground block">Nomor Telepon</span>
@@ -284,7 +255,7 @@ const statusConfig = computed(() => {
             <!-- Mentorship Connection Section -->
             <div v-if="profile.mentors.length > 0" class="space-y-2">
               <h4 class="text-sm font-semibold text-foreground flex items-center gap-2">
-                <Users class="w-4 h-4 text-kv-primary" />
+                <Users class="w-6 h-6 text-kv-primary" />
                 Mentor Pembimbing
               </h4>
               <div class="space-y-1.5">
@@ -318,7 +289,7 @@ const statusConfig = computed(() => {
 
             <div v-if="profile.interns.length > 0" class="space-y-2">
               <h4 class="text-sm font-semibold text-foreground flex items-center gap-2">
-                <Users class="w-4 h-4 text-kv-primary" />
+                <Users class="w-6 h-6 text-kv-primary" />
                 Daftar Mahasiswa Bimbingan (Interns)
               </h4>
               <div class="space-y-1.5">

@@ -24,30 +24,30 @@ const sizeClasses = computed(() => {
     case 'xl':
       return 'w-6 h-6 border-2'
     case 'lg':
-      return 'w-5 h-5 border-2'
+      return 'w-6 h-6 border-2'
     case 'md':
-      return 'w-4 h-4 border-2'
+      return 'w-6 h-6 border-2'
     case 'xs':
-      return 'w-2.5 h-2.5 border'
+      return 'w-6 h-6 border-2'
     case 'sm':
     default:
-      return 'w-3.5 h-3.5 border-2'
+      return 'w-6 h-6 border-2'
   }
 })
 
 const iconClasses = computed(() => {
   switch (props.size) {
     case 'xl':
-      return 'w-3 h-3'
+      return 'w-3.5 h-3.5'
     case 'lg':
-      return 'w-2.5 h-2.5'
+      return 'w-3.5 h-3.5'
     case 'md':
-      return 'w-2 h-2'
+      return 'w-3.5 h-3.5'
     case 'xs':
-      return 'w-1 h-1'
+      return 'w-3.5 h-3.5'
     case 'sm':
     default:
-      return 'w-1.5 h-1.5'
+      return 'w-3.5 h-3.5'
   }
 })
 </script>

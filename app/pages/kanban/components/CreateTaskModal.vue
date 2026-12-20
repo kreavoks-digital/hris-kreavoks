@@ -522,7 +522,7 @@ function handleKeyDown(e: KeyboardEvent) {
 
           <!-- Custom Fields Area (ClickUp style) -->
           <div class="pt-3 border-t border-border/20 space-y-2">
-            <span class="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">
+            <span class="text-[11px] font-semibold text-muted-foreground block">
               Fields
             </span>
             <button

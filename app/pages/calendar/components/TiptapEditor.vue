@@ -396,7 +396,7 @@
       :style="{ top: menuPosition.top, left: menuPosition.left }"
       class="absolute z-50 w-72 max-h-72 overflow-y-auto rounded-2xl border border-border bg-popover text-popover-foreground shadow-2xl p-1.5 space-y-1 animate-in fade-in-0 zoom-in-95"
     >
-      <div class="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between border-b border-border/50 pb-1.5 mb-1">
+      <div class="px-2.5 py-1 text-[10px] font-semibold text-muted-foreground flex items-center justify-between border-b border-border/50 pb-1.5 mb-1">
         <span>Pilihan Format Blok</span>
         <span v-if="slashQuery" class="text-kv-primary font-mono text-[10px] bg-kv-primary/10 px-1 rounded">/{{ slashQuery }}</span>
       </div>
