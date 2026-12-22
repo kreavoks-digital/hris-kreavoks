@@ -284,7 +284,7 @@
             class="flex items-center justify-center sm:justify-start gap-2 h-11 w-11 sm:h-auto sm:w-52 md:w-60 px-0 sm:px-3 py-0 sm:py-1.5 rounded-full sm:rounded-3xl bg-muted/40 hover:bg-muted border border-border text-xs text-muted-foreground transition-colors text-left cursor-pointer shrink-0"
             title="Cari karyawan, proyek, tugas, agenda, atau surat (Ctrl + K)"
           >
-            <Search class="h-6 w-6 shrink-0 text-muted-foreground" />
+            <Search class="h-4 w-4 shrink-0 text-muted-foreground" />
             <span class="hidden sm:inline truncate flex-1">Cari karyawan, proyek, tugas...</span>
             <kbd class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-background border border-border text-xs">Ctrl+K</kbd>
           </button>

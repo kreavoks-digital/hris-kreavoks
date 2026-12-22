@@ -88,7 +88,7 @@ onMounted(() => {
       >
         <!-- Search Input Bar -->
         <div class="flex items-center px-4 py-3 border-b border-border gap-3">
-          <Search class="w-6 h-6 text-muted-foreground shrink-0" />
+          <Search class="w-4 h-4 text-muted-foreground shrink-0" />
           <input
             ref="inputRef"
             :value="searchQuery"
@@ -97,13 +97,13 @@ onMounted(() => {
             class="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
             @input="handleQueryInput(($event.target as HTMLInputElement).value)"
           />
-          <Loader2 v-if="isSearching" class="w-6 h-6 text-kv-primary animate-spin shrink-0" />
+          <Loader2 v-if="isSearching" class="w-4 h-4 text-kv-primary animate-spin shrink-0" />
           <button
             @click="closeSearchModal"
             class="p-1 rounded-full text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
             aria-label="Tutup pencarian"
           >
-            <X class="w-6 h-6" />
+            <X class="w-4 h-4" />
           </button>
         </div>
 
@@ -154,7 +154,7 @@ onMounted(() => {
                     <!-- Avatar with status dot, satu-satunya badge status -->
                     <div class="relative shrink-0">
                       <div
-                        class="w-12 h-12 rounded-full border border-border flex items-center justify-center bg-muted text-foreground text-sm font-semibold overflow-hidden"
+                        class="w-10 h-10 rounded-full border border-border flex items-center justify-center bg-muted text-foreground text-sm font-semibold overflow-hidden"
                       >
                         <img
                           :src="`https://api.dicebear.com/7.x/avataaars/svg?seed=${colleague.fullName}`"
@@ -163,7 +163,7 @@ onMounted(() => {
                         />
                       </div>
                       <div class="absolute -bottom-0.5 -right-0.5">
-                        <StatusIndicator :status="colleague.effectiveStatus" size="xl" />
+                        <StatusIndicator :status="colleague.effectiveStatus" size="sm" />
                       </div>
                     </div>
 
@@ -213,9 +213,9 @@ onMounted(() => {
                   @click="openContent(item.route)"
                 >
                   <span
-                    class="w-12 h-12 rounded-full border border-border bg-muted flex items-center justify-center shrink-0"
+                    class="w-10 h-10 rounded-full border border-border bg-muted flex items-center justify-center shrink-0"
                   >
-                    <component :is="group.icon" class="w-6 h-6 text-muted-foreground" />
+                    <component :is="group.icon" class="w-4 h-4 text-muted-foreground" />
                   </span>
                   <span class="min-w-0">
                     <span class="block text-sm font-semibold text-foreground truncate">
