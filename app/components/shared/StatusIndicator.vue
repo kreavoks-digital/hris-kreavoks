@@ -31,7 +31,7 @@ const sizeClasses = computed(() => {
       return 'w-6 h-6 border-2'
     case 'sm':
     default:
-      return 'w-6 h-6 border-2'
+      return 'w-4 h-4 border-2'
   }
 })
 
@@ -47,7 +47,7 @@ const iconClasses = computed(() => {
       return 'w-3.5 h-3.5'
     case 'sm':
     default:
-      return 'w-3.5 h-3.5'
+      return 'w-2.5 h-2.5'
   }
 })
 </script>
